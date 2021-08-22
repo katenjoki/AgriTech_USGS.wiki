@@ -3,7 +3,7 @@ Welcome to the AgriTech_USGS wiki!
 # AgriTech USGS-LIDAR Challenge
 
 ## Table of Contents
-* [Business Objective](1)
+* [Business Objective]
 * [Challenge](1)
 * [GEOSOME (Python package)](Geosome Package)
 * [Project dependencies](2)
