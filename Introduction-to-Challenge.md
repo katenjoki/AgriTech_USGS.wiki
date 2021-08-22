@@ -5,7 +5,7 @@ Welcome to the AgriTech_USGS wiki!
 ## Table of Contents
 * [Business Objective](1)
 * [Challenge](1)
-* [GEOSOME (Python package)](2)
+* [GEOSOME (Python package)](geosome Package)
 * [Project dependencies](2)
 
 <h2> Business Objective </h2>
