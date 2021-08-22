@@ -22,14 +22,9 @@ So that if they try a new fertilizer on part of this farm, they have more confid
 * The USGS recently released high resolution elevation data as a lidar point cloud called **USGS 3DEP** in a [public dataset on Amazon.](https://registry.opendata.aws/usgs-lidar/) This dataset is essential to build models of water flow and predict plant health and maize harvest. 
 * The 3DEP point cloud data was compressed using the LASzip compression encoding in the us-west-2 region. The data was then organised as Entwine Point Tile (EPT) resources
 
-<h2> Project dependencies </h2?
-* Point Data Abstraction Library (PDAL):  open source software for translating, extracting, filtering, and exploiting geospatial point cloud data. PDAL will be used to build a pipeline over specific bounds and region which will be used to load and fetch the usgs data
-<h2> Overiew of data source and formats </h2>
+<h2> Challenge </h2>
+The task is to write a modular python code/package that:
 
-
-<h2> Python packages to build on </h2>
-
-<h3> PDAL </h3>
-* Point Data Abstraction Library (PDAL) is open source software for translating, extracting, filtering, and exploiting geospatial point cloud data.
-* PDAL will be used to build a pipeline over specific bounds and region which will be used to load and fetch 
-
+* connects to the API
+* queries the data model to select with  a specified input, i.e. a boundary (GPS coordinates polygon) as input 
+* get a desired output, i.e. a raster of the height of the terrain within the boundary
