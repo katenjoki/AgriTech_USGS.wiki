@@ -1,30 +1,31 @@
 Welcome to the AgriTech_USGS wiki!
 
-# AgriTech USGS-LIDAR Challenge
+# Geosome python package
 
-## Table of Contents
-* [Business Objective]
-* [Challenge](1)
-* [GEOSOME (Python package)](Geosome Package)
-* [Project dependencies](2)
+## What is Geosome?
 
-<h2> Business Objective </h2>
-AgriTech, is very interested in how water flows through a maize farm field. This knowledge will help them improve their research on new agricultural products being tested on farms.
+> [Geosome](https://github.com/katenjoki/AgriTech_USGS/tree/master/geosome) is a modular python package that was created so as to connect to the LIDAR high definition elevation data - [USGS 3DEP](https://www.usgs.gov/core-science-systems/ngp/3dep). The goal is to output a raster of the height of the terrain within the boundary after accepting a boundary (GPS coordinates polygon) as input.
 
-AgriTech would like to be able to better understand which parts of the farm are likely to produce more or less maize.
+## How does it work?
+1.  Connecting to the the AWS API
+> Geosome extracts high resolution elevation data as a lidar point cloud called USGS 3DEP from a [public dataset on Amazon](https://registry.opendata.aws/usgs-lidar/). This dataset is essential to build models of water flow and predict plant health and maize harvest.
 
-**Why?**
-So that if they try a new fertilizer on part of this farm, they have more confidence that any differences in the maize harvest are due mostly to the new fertilizer changes, and not just random effects due to other environmental factors.  
+2.  Querying the data model
+> The [geo_fetch](https://github.com/katenjoki/AgriTech_USGS/tree/master/geosome) function takes specific bounds and region as input and outputs the path of the generated .shp and .tif files.
+  
+> The [geo_shp](https://github.com/katenjoki/AgriTech_USGS/tree/master/geosome) function takes the geo_fetch .shp output path and generates an actual .shp file there.
 
-* Water is very important for crop growth and health, hence AfriTech believe that they can better predict maize harvest if they understand how water flows through a field, and which parts are likely to be flooded or too dry. 
-* One important ingredient to understanding water flow in a field is by measuring the elevation of the field at many points.
+> The [geo_elevation](https://github.com/katenjoki/AgriTech_USGS/tree/master/geosome) function inputs the .shp file and extracts elevation in metres and the geometry in a geopandas dataframe.
 
-* The USGS recently released high resolution elevation data as a lidar point cloud called **USGS 3DEP** in a [public dataset on Amazon.](https://registry.opendata.aws/usgs-lidar/) This dataset is essential to build models of water flow and predict plant health and maize harvest. 
-* The 3DEP point cloud data was compressed using the LASzip compression encoding in the us-west-2 region. The data was then organised as Entwine Point Tile (EPT) resources
+3.  Plotting the terrain visualization
+>The [geo_plot_terrain](https://github.com/katenjoki/AgriTech_USGS/tree/master/geosome) function graphically displays the returned elevation files 
 
-<h2> Challenge </h2>
-The task is to write a modular python code/package that:
+<h2> Project dependencies </h2>
 
-* connects to the API
-* queries the data model to select with  a specified input, i.e. a boundary (GPS coordinates polygon) as input 
-* get a desired output, i.e. a raster of the height of the terrain within the boundary
+* [PDAL](https://pdal.io/) is an open source software for translating, extracting, filtering, and exploiting geospatial point cloud data stored as Entwine Point Tile (EPT).json file. PDAL was used to build a pipeline over specific bounds and region which will be used to load and fetch the usgs data
+
+* [Rasterio](https://rasterio.readthedocs.io/en/latest/) gives access to geospatial raster data. It reads and writes GoeTiff and other formats, and provides a Python API based on Numpy N-dimensional arrays and GeoJSON.
+
+* [Shapely](https://shapely.readthedocs.io/en/stable/manual.html) enables easy extraction of geometries from geospatial data. 
+
+* [GeoPandas](https://geopandas.org/) make working with geospatial data in python easier as it extends the datatypes used by pandas to allow spatial operations on geometric types. 
