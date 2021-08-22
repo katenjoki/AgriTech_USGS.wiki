@@ -2,9 +2,15 @@ Welcome to the AgriTech_USGS wiki!
 
 # AgriTech USGS-LIDAR Challenge
 
-AgriTech, is very interested in how water flows through a maize farm field. This knowledge will help them improve their research on new agricultural products being tested on farms.
+## Table of Contents
+* [Business Objective](1)
+* [Challenge](1)
+* [GEOSOME (Python package)](2)
+* [Project dependencies](2)
 
 <h2> Business Objective </h2>
+AgriTech, is very interested in how water flows through a maize farm field. This knowledge will help them improve their research on new agricultural products being tested on farms.
+
 AgriTech would like to be able to better understand which parts of the farm are likely to produce more or less maize.
 
 **Why?**
